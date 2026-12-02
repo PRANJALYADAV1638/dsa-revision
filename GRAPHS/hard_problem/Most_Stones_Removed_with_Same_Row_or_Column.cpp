@@ -1,98 +1,49 @@
-#include <bits/stdc++.h>
+#include<iostream>
+#include<bits/stdc++.h>
 using namespace std;
-
 vector<int> parent;
 vector<int> rnk;
+int findparent(int x){
+    if(parent[x]==x)return x;
 
-int findparent(int num) {
-
-    if(parent[num] == num) {
-        return num;
-    }
-
-    return parent[num] = findparent(parent[num]);
+    return parent[x]=findparent(parent[x]);
 }
-
-void unionset(int x, int y) {
-
-    int px = findparent(x);
-    int py = findparent(y);
-
-    if(px == py) {
-        return;
+void merger(int x , int y){
+    if(rnk[x]>rnk[y]){
+        parent[y]=x;
     }
-
-    if(rnk[px] > rnk[py]) {
-        parent[py] = px;
+    else if(rnk[y]>rnk[x]){
+        parent[x]=y;
     }
-    else if(rnk[px] < rnk[py]) {
-        parent[px] = py;
-    }
-    else {
-        parent[py] = px;
-        rnk[px]++;
+    else{
+        parent[y]=x;
+        rnk[x]++;
     }
 }
 
-class Solution {
-public:
+int main(){
+    vector<vector<int>> arr={{0,0},{0,1},{1,0},{1,2},{2,1},{2,2}};
+rnk.assign(arr.size(),0);
+parent.resize(arr.size());
+for(int b=0;b<arr.size();b++){
+    parent[b]=b;
+}
+int count=0;
 
-    int removeStones(vector<vector<int>>& stones) {
+ 
 
-        int n = stones.size();
-
-        parent.resize(n);
-        rnk.assign(n, 0);
-
-        for(int i = 0; i < n; i++) {
-            parent[i] = i;
-        }
-
-        int count = n;
-
-        for(int i = 0; i < n; i++) {
-
-            for(int j = i + 1; j < n; j++) {
-
-                if(stones[i][0] == stones[j][0] ||
-                   stones[i][1] == stones[j][1]) {
-
-                    int px = findparent(i);
-                    int py = findparent(j);
-
-                    if(px != py) {
-                        unionset(px, py);
-                        count--;
-                    }
-                }
+for(int b=0;b<arr.size();b++){
+    for(int c=b+1;c<arr.size();c++){
+        if(arr[b][0]==arr[c][0]||arr[b][1]==arr[c][1]){
+            int parentx=findparent(b);
+            int parenty=findparent(c);
+            if(parentx!=parenty){
+                merger(parentx,parenty);
+                count++;
             }
         }
-
-        return count;
     }
-};
+}
 
-int main() {
-
-    Solution obj;
-
-    int n;
-
-    cout << "Enter number of stones: ";
-    cin >> n;
-
-    vector<vector<int>> stones(n, vector<int>(2));
-
-    cout << "Enter row and column of each stone:\n";
-
-    for(int i = 0; i < n; i++) {
-
-        cin >> stones[i][0] >> stones[i][1];
-    }
-
-    int ans = obj.removeStones(stones);
-
-    cout << "Maximum stones removed: " << n - ans << endl;
-
-    return 0;
+cout<<count;
 }
