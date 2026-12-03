@@ -1,0 +1,96 @@
+/*
+
+Dynamic Programming – Interview Quick Revision Notes
+Last-minute revision sheet | C++ | DSA Interviews
+1. What is DP?
+Dynamic Programming is an optimization technique that solves overlapping subproblems and stores their results to avoid repeated calculations.
+2. Two Properties of DP
+1. Overlapping Subproblems: Same subproblems are solved repeatedly.
+2. Optimal Substructure: Optimal solution can be constructed using optimal solutions of smaller subproblems.
+3. DP Approaches
+Memoization	Tabulation
+Top-down	Bottom-up
+Recursion	Iteration
+Uses DP array	Uses DP array
+Recursion stack required	No recursion stack
+
+
+4. Five Steps to Solve DP Problems
+1. State: Define what dp[i] represents.
+2. Transition: Find the relationship between states.
+3. Base Case: Identify smallest known answers.
+4. Order: Decide computation order.
+5. Answer: Identify which DP state to return.
+5. Important DP Formulas
+Fibonacci
+\[
+dp[i] = dp[i-1] + dp[i-2]
+\]
+Climbing Stairs
+\[
+dp[i] = dp[i-1] + dp[i-2]
+\]
+Maximum Sum of Non-Adjacent Elements
+\[
+dp[i] = \max(dp[i-1], arr[i]+dp[i-2])
+\]
+0/1 Knapsack
+\[
+dp[i][W] = \max(dp[i-1][W], val[i]+dp[i-1][W-wt[i]])
+\]
+(When \(wt[i] \leq W\).)
+
+Longest Common Subsequence (LCS)
+
+If characters match:
+\[
+dp[i][j] = 1 + dp[i-1][j-1]
+\]
+Otherwise:
+\[
+dp[i][j] = \max(dp[i-1][j],dp[i][j-1])
+\]
+6. Important DP Patterns
+Pattern	Must-Know Problems
+1D DP	Fibonacci, Climbing Stairs
+2D / Grid DP	Unique Paths, Minimum Path Sum
+Subsequences	Subset Sum, Partition Equal Subset Sum
+0/1 Knapsack	Knapsack
+Unbounded Knapsack	Coin Change, Rod Cutting
+String DP	LCS, Edit Distance
+LIS	Longest Increasing Subsequence
+Stock DP	Best Time to Buy and Sell Stock
+MCM	Matrix Chain Multiplication
+Tree DP	House Robber III
+
+
+7. Complexity Comparison
+Approach	Time	Space
+Basic Fibonacci recursion	O(2ⁿ)	O(N) stack
+Memoization	O(N)	O(N)
+Tabulation	O(N)	O(N)
+Space optimized	O(N)	O(1)
+
+
+Complexity depends on the particular DP problem; these figures are for Fibonacci.
+8. Important Interview Questions
+Be prepared to answer:
+1. What is the difference between DP and recursion?
+2. What is overlapping subproblem?
+3. What is optimal substructure?
+4. Memoization vs tabulation?
+5. What is a DP state?
+6. What is a transition relation?
+7. What is space optimization?
+8. Can every recursive problem be solved using DP?
+9. When should we use a 1D DP vs 2D DP?
+10. How do you convert memoization into tabulation?
+9. Golden Rules
+- First write recursion.
+- Identify repeated subproblems.
+- Apply memoization.
+- Convert to tabulation.
+- Optimize space wherever possible.
+- Never memorize a DP solution without understanding its state and transition.
+
+*/
